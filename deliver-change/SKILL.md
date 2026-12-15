@@ -77,20 +77,6 @@ For a new change request, reuse the dedicated branch provided by the harness. If
 
 If the project requires local setup, such as dependency installation, `.envrc`/`direnv allow`, generated files, or linked local services, run it in the current working directory before implementing.
 
-For a new change request, push the current branch first, then create the request as a draft from that exact branch, linking the tracking item when one exists:
-
-```sh
-branch=$(git branch --show-current)
-git push -u origin "$branch"
-```
-
-- GitHub: `gh pr create --draft --head "$branch"`; include `Closes #<issue-number>` in the description when applicable.
-- GitLab: `glab mr create --draft --source-branch "$branch"`; include `Closes #<work-item-iid>` or `Related to #<work-item-iid>` in the description when applicable. Do not use `--related-issue`: without an explicit source branch it silently creates a new, empty branch from the default branch.
-
-Include the outcome and planned validation in the description of the PR/ MR.
-
-Immediately confirm that the change request's head SHA (`gh pr view --json headRefOid` or `glab mr view <iid> -F json` `.sha`) equals `git rev-parse HEAD`. If it does not, stop and fix the source branch before any review or monitoring.
-
 ## 4. Implement and preflight
 
 Use the same working directory for implementation, validation, and review fixes.
@@ -102,7 +88,7 @@ When the contract materially changes a frontend's appearance or interaction, cre
 1. Before editing the frontend, capture the affected UI in its current state.
 2. After implementation, capture the same route, viewport, data, and UI state wherever possible.
 3. Visually inspect every screenshot before uploading it. Check that it shows the intended state, matches the actual application, and contains no misleading errors or unrelated visual changes.
-4. Attach the before and after screenshots, clearly labelled, to the tracking item when one exists; otherwise attach them to the change request. Start with one matched pair; add another only when a distinct route, viewport, or state needed to demonstrate the change cannot be shown by an existing pair.
+4. Attach the before and after screenshots, clearly labelled, to the tracking item when one exists; otherwise attach them to the change request once published. Start with one matched pair; add another only when a distinct route, viewport, or state needed to demonstrate the change cannot be shown by an existing pair.
 
 Synthetic fixtures cannot prove appearance unless they preserve the real application shell and layout. Label synthetic evidence explicitly. For cross-cutting UI changes such as themes, inspect representative route types: shell or navigation, form or editor, and data or report view.
 
@@ -125,7 +111,29 @@ Do not introduce a new framework or broad refactor only to satisfy a preference 
 
 ## 5. Publish
 
-Invoke the `commit` skill to commit only the intended changes, including the tracking-item reference when one exists. Push the branch and update the change-request description when implementation or validation differs from the plan.
+Invoke the `commit` skill to commit only the intended changes, including the tracking-item reference when one exists.
+
+For an existing request, push to the source remote and branch preserved in step 3.
+
+For a new request only, push the current branch to `origin`:
+
+```sh
+branch=$(git branch --show-current)
+git push -u origin "$branch"
+```
+
+Immediately before creating a request, confirm that `git ls-remote --exit-code origin "refs/heads/$branch"` returns the SHA from `git rev-parse HEAD`. If the ref is missing or differs, stop and investigate before opening the request.
+
+Open new pull and merge requests as ready for review from that exact branch. Never create drafts. Review bots such as CodeRabbit may skip drafts, blocking `babysit-pr`.
+
+- GitHub: `gh pr create --head "$branch"`; include `Closes #<issue-number>` in the description when applicable.
+- GitLab: `glab mr create --source-branch "$branch"`; include `Closes #<work-item-iid>` or `Related to #<work-item-iid>` in the description when applicable. Do not use `--related-issue`: without an explicit source branch it silently creates a new, empty branch from the default branch.
+
+Include the outcome and validation results in the request description. Update the description for existing requests as needed.
+
+After creation or an existing request push, immediately confirm that the request's head SHA (`gh pr view <number> --json headRefOid` or `glab mr view <iid> -F json` `.sha`) equals `git rev-parse HEAD`. A concurrent push can change the branch during creation and start an automatic review on a different commit. On mismatch, stop and correct the source branch before proceeding. Require fresh checks and reviews on the verified SHA.
+
+If an existing request is a draft, mark it ready for review after verifying the SHA and before monitoring. Respect any user instruction to keep it in draft. Include checks and reviews triggered by the transition in step 7.
 
 Remote CI and bot review belong to the `babysit-pr` skill in step 7. Publishing alone does not complete delivery.
 
@@ -188,11 +196,9 @@ Invoke the `babysit-pr` skill explicitly for this pull or merge request. Load it
 
 Pass the change-request URL, source branch, latest pushed SHA, required project gates, local review outcome, and the exact last independently locally reviewed SHA. Tell the user that `babysit-pr` is now handling CI and remote review. It owns the monitoring, failure diagnosis, review-fix, commit, push, and re-review loop, including GitLab Duo and GitHub CodeRabbit.
 
-Wait until `babysit-pr` reports ready for the latest HEAD before proceeding to handoff. Starting a watcher, a green CI snapshot, or a fix push does not complete this step. When the harness resumes monitoring across turns, keep delivery pending until the completion criteria are met. Report a genuine blocker as incomplete delivery and leave a draft in draft. If the request is merged or closed externally, report that terminal state instead of marking it ready.
+Wait until `babysit-pr` reports ready for the latest HEAD before proceeding to handoff. Starting a watcher, a green CI snapshot, or a fix push does not complete this step. When the harness resumes monitoring across turns, keep delivery pending until the completion criteria are met. Report a genuine blocker as incomplete delivery. If the request is merged or closed externally, report that terminal state.
 
 ## 8. Hand off
-
-Only after `babysit-pr` completes successfully, mark the draft ready with the forge-supported command or API. If that starts previously deferred checks or bot reviews, resume `babysit-pr` and wait for their results before returning.
 
 Confirm all intended changes are committed and pushed. Preserve unrelated local changes and keep the branch for the change request.
 
