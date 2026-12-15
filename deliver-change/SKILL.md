@@ -113,7 +113,9 @@ Do not introduce a new framework or broad refactor only to satisfy a preference 
 
 Invoke the `commit` skill to commit only the intended changes, including the tracking-item reference when one exists.
 
-Push the current branch:
+For an existing request, push to the source remote and branch preserved in step 3.
+
+For a new request only, push the current branch to `origin`:
 
 ```sh
 branch=$(git branch --show-current)
@@ -127,7 +129,9 @@ Open new pull and merge requests as ready for review from that exact branch. Nev
 
 Include the outcome and validation results in the request description. Update the description for existing requests as needed.
 
-Immediately confirm that the change request's head SHA (`gh pr view --json headRefOid` or `glab mr view <iid> -F json` `.sha`) equals `git rev-parse HEAD`. If it does not, stop and fix the source branch before any review or monitoring.
+Immediately confirm that the change request's head SHA (`gh pr view <number> --json headRefOid` or `glab mr view <iid> -F json` `.sha`) equals `git rev-parse HEAD`. If it does not, stop and fix the source branch before any review or monitoring.
+
+If an existing request is a draft, mark it ready for review after verifying the SHA and before monitoring. Respect any user instruction to keep it in draft. Include checks and reviews triggered by the transition in step 7.
 
 Remote CI and bot review belong to the `babysit-pr` skill in step 7. Publishing alone does not complete delivery.
 
