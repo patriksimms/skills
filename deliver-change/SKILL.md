@@ -122,6 +122,8 @@ branch=$(git branch --show-current)
 git push -u origin "$branch"
 ```
 
+Immediately before creating a request, confirm that `git ls-remote --exit-code origin "refs/heads/$branch"` returns the SHA from `git rev-parse HEAD`. If the ref is missing or differs, stop and investigate before opening the request.
+
 Open new pull and merge requests as ready for review from that exact branch. Never create drafts. Review bots such as CodeRabbit may skip drafts, blocking `babysit-pr`.
 
 - GitHub: `gh pr create --head "$branch"`; include `Closes #<issue-number>` in the description when applicable.
@@ -129,7 +131,7 @@ Open new pull and merge requests as ready for review from that exact branch. Nev
 
 Include the outcome and validation results in the request description. Update the description for existing requests as needed.
 
-Immediately confirm that the change request's head SHA (`gh pr view <number> --json headRefOid` or `glab mr view <iid> -F json` `.sha`) equals `git rev-parse HEAD`. If it does not, stop and fix the source branch before any review or monitoring.
+After creation or an existing request push, immediately confirm that the request's head SHA (`gh pr view <number> --json headRefOid` or `glab mr view <iid> -F json` `.sha`) equals `git rev-parse HEAD`. A concurrent push can change the branch during creation and start an automatic review on a different commit. On mismatch, stop and correct the source branch before proceeding. Require fresh checks and reviews on the verified SHA.
 
 If an existing request is a draft, mark it ready for review after verifying the SHA and before monitoring. Respect any user instruction to keep it in draft. Include checks and reviews triggered by the transition in step 7.
 
