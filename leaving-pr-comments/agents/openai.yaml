@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leaving PR Comments"
+  short_description: "Draft replies and post inline PR or MR review findings"
+  default_prompt: "Use $leaving-pr-comments to draft a reply to this review thread."

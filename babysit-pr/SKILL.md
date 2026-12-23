@@ -74,6 +74,8 @@ On each update:
 5. Resolve eligible bot threads only after verifying the fix or rebuttal. After every batch, including rebut-only batches, obtain a fresh review cycle when the bot does not start one automatically. Follow the GitLab assignment and trigger rules above for Duo.
 6. Resume monitoring after every push, retry, or re-review request. Reset completion evidence when HEAD changes. A review of an older SHA cannot satisfy the current gate.
 
+Use `leaving-pr-comments` when available for authorized replies to reviewers and bots. Preserve exact bot commands.
+
 Treat human feedback as evidence to assess alongside bot feedback. Fix clear, in-scope defects, but get explicit authorization before posting replies to other people or resolving their threads. Surface decisions that need the user's judgment with the relevant comment link. Leave unrelated suggestions for the handoff unless they block a required gate.
 
 Keep the change within the user's goal. Assess each suggestion for a defect in the intended behavior before adding tests, abstractions, compatibility, edge-case guards, or optimizations. Explain declined suggestions and include useful follow-ups in the handoff; review feedback alone does not authorize expanding scope.

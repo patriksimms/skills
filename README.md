@@ -46,16 +46,16 @@ npx skills@latest add patriksimms/skills/deliver-change
 npx skills@latest add patriksimms/skills/babysit-pr
 ```
 
-* review-code - Review a branch, pull request, merge request, or work-in-progress diff, then deduplicate and risk-rank evidence-backed findings into blocking and non-blocking results.
+* review-code - Review a branch, PR, MR, or local changes, including staged, unstaged, and untracked files. Ask for `council` for unanimous approval or `council 9` for at least 9/10 from each of three independent reviewers. Inspired by [TStack's council](https://github.com/t3dotgg/tstack/tree/main/skills/council).
 
 ```sh
 npx skills@latest add patriksimms/skills/review-code
 ```
 
-* post-review-comments - Post review findings onto a GitHub pull request or GitLab merge request as inline diff comments, rolling up overarching findings into one top-level comment.
+* leaving-pr-comments - Draft replies and publish attributed review findings on GitHub PRs and GitLab MRs. Place findings inline where possible and group the rest in one summary. Inspired by [TStack](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments).
 
 ```sh
-npx skills@latest add patriksimms/skills/post-review-comments
+npx skills@latest add patriksimms/skills/leaving-pr-comments
 ```
 
 * renovate-review - Review and harden Renovate dependency upgrades, add missing behavioral protection, and grant narrowly scoped automerge when earned.

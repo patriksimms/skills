@@ -1,13 +1,13 @@
 ---
 name: post-review-comments
-description: When the user wants to comment review findings in a Gitlab MR/ Github PR
+description: Deprecated workflow for publishing review findings. Use leaving-pr-comments for GitHub PR and GitLab MR comments.
 ---
 
 # Post Review Comments
 
 Publish findings that a review already produced. Each finding **anchors** to the diff line it is about and lands as an inline comment. A finding that belongs to no single line is an **orphan**, and orphans are rolled up into one top-level comment.
 
-Post only findings the review produced. Do not generate new ones here.
+Post only findings the review produced and only when the user explicitly authorizes publication. Preparing anchors alone does not grant permission to post.
 
 ## 1. Pin the target
 
