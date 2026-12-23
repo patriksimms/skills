@@ -96,6 +96,12 @@ npx skills@latest add patriksimms/skills/.deprecated/debug
 npx skills@latest add patriksimms/skills/.deprecated/land
 ```
 
+* post-review-comments - Publish inline review findings on GitHub and GitLab. [leaving-pr-comments](../leaving-pr-comments/SKILL.md) now handles findings, summaries, and replies.
+
+```sh
+npx skills@latest add patriksimms/skills/.deprecated/post-review-comments
+```
+
 * pull - Pull latest origin/main into the current local branch and resolve merge conflicts.
 
 ```sh

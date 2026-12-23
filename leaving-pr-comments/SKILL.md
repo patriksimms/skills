@@ -1,33 +1,27 @@
 ---
 name: leaving-pr-comments
-description: Write and attribute comments on GitHub pull requests and GitLab merge requests. Use for drafts, review summaries, inline findings, and replies to reviewers or bots.
+description: Draft or post GitHub PR and GitLab MR comments on the user's behalf. Use for reviewer or bot replies, inline review findings, suggestions, and review summaries.
 ---
 
 # Leaving PR Comments
 
-Draft by default. Post only when the user has authorized it. Permission to reply does not grant permission to resolve a thread.
+Draft by default. Post only with the user's authorization. When asked to publish existing review findings, follow [Posting review findings](references/posting-review-findings.md).
 
-## Attribute each comment once
-
-Start each agent-written comment with this Markdown. Use `[!NOTE]` on GitHub and `[!note]` on GitLab.
+Start each agent-written comment with this note. On GitLab use `[!note]`.
 
 ```md
 > [!NOTE]
-> 🤖 **<model> via <harness> on behalf of <user>**
+> 🤖 **<model> responding on behalf of <user>**
 
-Retrying after a timeout creates a second order. Both requests reach the server with different idempotency keys. Reuse the original key on retry.
+Fixed in `a31c90e`. Retrying a timed-out request now reuses the original order key. The retry test confirms only one order is created.
 ```
 
-Use the writing model's reported display name and the user's preferred public name or forge login. Use the harness alone if the model is unavailable. Never guess identities or mention the user with `@`.
+Use the model's display name from the runtime and the user's public name or forge login. Use the harness name alone if the model is unavailable. Never guess either identity.
 
-Leave a blank line before the body. Keep severity labels, quotes, and suggestion blocks outside the note. For a summary covering several findings, attribute the summary once. Skip attribution for verbatim user text and exact bot commands. PR/MR descriptions and commit messages follow their own conventions.
+Keep the body outside the note, separated by a blank line. Attribute each comment once, including inline comments and replies. Skip the note for verbatim user text and exact bot commands. PR/MR descriptions and commits follow their own conventions.
 
-## Write for the reviewer
+Lead with the conclusion. Support it with the relevant code, check, reproduction, or pushed commit. Distinguish what you verified from your judgment. Skip filler and status updates.
 
-Lead with the defect, decision, or outcome. Give the shortest supporting evidence and the next action, if any. Distinguish a reproduced failure from a concern inferred from code. For a fix, link the pushed commit and say what you verified. For a disagreement, point to the behavior or requirement that settles it.
+Before sending, check the target and preview the Markdown. Inspect quotes, logs, links, and attachments for secrets or private details. If verbatim text would expose sensitive data, pause before posting.
 
-## Before and after posting
-
-Check the target and thread, preview the Markdown, and inspect quotes, logs, links, and attachments for secrets or private information. If verbatim text would disclose sensitive data, pause before sending it.
-
-Confirm the comment landed on the intended request or thread and return its link. If the result is uncertain, check for the existing comment before retrying. Leave the thread open until the reply is confirmed and resolution is authorized.
+Verify the published comment in the intended thread and return its link. Check for an existing comment before retrying an uncertain request. Resolve a thread only when authorized and after confirming any required reply landed.

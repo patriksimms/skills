@@ -52,16 +52,10 @@ npx skills@latest add patriksimms/skills/babysit-pr
 npx skills@latest add patriksimms/skills/review-code
 ```
 
-* leaving-pr-comments - Write concise, attributed comments and replies on GitHub PRs and GitLab MRs. Inspired by [TStack](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments).
+* leaving-pr-comments - Draft replies and publish attributed review findings on GitHub PRs and GitLab MRs. Place findings inline where possible and group the rest in one summary. Inspired by [TStack](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments).
 
 ```sh
 npx skills@latest add patriksimms/skills/leaving-pr-comments
-```
-
-* post-review-comments - Post review findings onto a GitHub pull request or GitLab merge request as inline diff comments, rolling up overarching findings into one top-level comment.
-
-```sh
-npx skills@latest add patriksimms/skills/post-review-comments
 ```
 
 * renovate-review - Review and harden Renovate dependency upgrades, add missing behavioral protection, and grant narrowly scoped automerge when earned.

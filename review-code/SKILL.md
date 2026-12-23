@@ -100,4 +100,4 @@ End with exactly one of:
 - `Review result: blocking findings present.`
 - `Review result: no blocking findings.`
 
-Do not post comments or modify code unless the caller explicitly asks. When asked to post, post blocking findings only; summarize non-blocking observations in one non-resolvable note at most.
+Do not post comments or modify code unless the caller explicitly asks. When asked to publish, use `leaving-pr-comments` when available. Open inline threads only for blockers. Summarize non-blocking observations in one non-resolvable note at most.
