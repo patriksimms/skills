@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a branch, pull request, merge request, or work-in-progress diff against a fixed point along Standards and Spec axes, then deduplicate and risk-rank evidence-backed findings into blocking and non-blocking results. Use for full code reviews, post-fix delta verification, or when another workflow needs a concise independent review without nit-pick-driven refactoring.
+description: Review a branch, PR, MR, or local work in progress for evidence-backed blockers and non-blocking observations. Use for full reviews, post-fix delta verification, or an explicitly requested council review with independent model scores and consensus rounds.
 ---
 
 # Review Code
@@ -9,17 +9,15 @@ Review a fixed diff for merge-relevant risk. Keep Standards and Spec investigati
 
 ## 1. Pin the review
 
-Require and resolve:
+Resolve the repository, exact commit SHAs, and originating issue or spec when available. Choose the scope the caller requested.
 
-- repository path
-- fixed point or target branch
-- reviewed HEAD SHA
-- originating issue, PRD, or other spec when one exists
-- mode: `full` or `delta`
+- **Full branch, PR or MR.** Use `git diff <base>...<head>` and `git log <base>..<head> --oneline`. Exclude unrelated local edits.
+- **Delta.** Use `git diff <previously-reviewed-sha> <head>`. Check prior blockers and behavior affected by the edits. Skip unrelated findings in unchanged code.
+- **Work in progress.** Pin HEAD and run `git status --short --untracked-files=all`. Inspect `git diff --cached HEAD` for staged changes and `git diff` for unstaged changes. Read in-scope untracked files separately. Check the combined result with `git diff HEAD`. If the caller includes branch commits too, use the merge base with the target branch for that combined diff.
 
-Use `git diff <fixed-point>...<reviewed-head>` and `git log <fixed-point>..<reviewed-head> --oneline`. Fail early on a bad ref or empty diff.
+For WIP, report whether a defect affects the staged version, the working tree, or both. An unstaged edit can undo a staged change. Give reviewers the same local changes, including new files. Recheck the contents before reporting and flag any changes since review. Never stage or stash files to review them.
 
-For `delta` mode, also require the previously reviewed SHA. Review `<previously-reviewed-sha>..<reviewed-head>`, the resolution of prior blockers, and behavior directly affected by those edits. Do not reopen unchanged code or search it for new smells.
+Stop on an invalid ref. Only declare the scope empty after checking all requested sources.
 
 ## 2. Gather authoritative context
 
@@ -31,7 +29,9 @@ Record which gates are required, advisory, allowed to fail, or already failing o
 
 ## 3. Review along two independent axes
 
-When subagents are available, run Standards and Spec in parallel with `fork_turns="none"`; otherwise run them sequentially with separate notes. Give each only the repository path, exact refs, relevant standards or spec, and the brief below. For frontend changes, give the Spec axis the inspected visual evidence.
+When the user requests `council` or `council N`, follow [Council review](references/council.md) in place of the default reviewer setup. The same evidence and risk rules apply.
+
+By default, run Standards and Spec in parallel with `fork_turns="none"` when subagents are available. Otherwise run them sequentially with separate notes. Give each only the repository path, pinned scope, relevant standards or spec, and the brief below. For frontend changes, give the Spec axis the inspected visual evidence.
 
 ### Standards axis
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Leaving PR Comments"
+  short_description: "Write attributed GitHub PR and GitLab MR comments"
+  default_prompt: "Use $leaving-pr-comments to draft a reply to this review thread."

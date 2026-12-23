@@ -163,7 +163,7 @@ For each candidate, independently confirm its evidence and classify it:
 - **Blocking:** a reproducible correctness, security, privacy, data-loss, compatibility, or explicit acceptance-criterion failure; or a required project gate caused by the change.
 - **Non-blocking:** maintainability improvements, preference-level guidance, possible code smells, naming/style opinions, speculative abstractions, and tooling or baseline issues that do not fail a required gate.
 
-Do not upgrade a finding merely because it is labelled actionable. Post only confirmed blocking findings as `[codex]` discussions, inline when a stable position exists. Summarize non-blocking suggestions in the handoff; do not create resolvable threads for them.
+Do not upgrade a finding merely because it is labelled actionable. Post only confirmed blocking findings, inline when a stable position exists. Use `leaving-pr-comments` when available for discussions and replies. Otherwise keep the `[codex]` prefix. Summarize non-blocking suggestions in the handoff without creating resolvable threads for them.
 
 Confirm the defect independently, but do not inherit the reviewer's proposed solution. Re-derive the smallest project-consistent fix. If a review fix materially expands files, concepts, or runtime state, perform a scope check before implementing it.
 

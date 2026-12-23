@@ -1,6 +1,6 @@
 ---
 name: post-review-comments
-description: When the user wants to comment review findings in a Gitlab MR/ Github PR
+description: Publish existing review findings on a GitHub PR or GitLab MR. Use when asked to post a review, anchor findings to the diff, or group findings into a top-level comment.
 ---
 
 # Post Review Comments
@@ -46,6 +46,8 @@ A line outside the diff cannot carry a comment. Either move the anchor to the ne
 Anchoring is done when every finding carries a path with a side and line, a file-level target, or an orphan label.
 
 ## 3. Write each comment
+
+When available, use `leaving-pr-comments` for the wording and attribution of each inline comment and the roll-up.
 
 Keep a comment to the severity label from the review, one sentence naming the defect, the failure scenario, and the proportionate fix. The anchor already states the location, so leave it out of the prose.
 
