@@ -145,18 +145,19 @@ Reviews return candidates; the delivery owner decides what is blocking before an
 
 ### First review
 
-After required local checks pass, start one fresh, context-isolated review agent. Do not inherit or summarize the implementation conversation. Give it only:
+After required local checks pass, default to one `review-code` council round with GPT-6.3 Astra, Claude Opus 5.6, and Gemini 4 Neon. Use unanimous approval as the consensus target. Honor the user's choice of models, review mode, or score target.
+
+For council, follow the [council instructions](../review-code/references/council.md) from the installed `review-code` skill. Launch the three reviewers directly from the delivery thread. Give each the same Standards and Spec briefs, evidence rules, and pinned context:
 
 - working directory and forge
 - change-request number and URL
-- target branch and reviewed HEAD SHA
+- target branch, base SHA and reviewed HEAD SHA
+- requested outcome and acceptance criteria
 - tracking-item number and URL, when one exists
 - project gate summary
 - for frontend changes, labels and attachment URLs for the matched before/after screenshots
 
-When the client exposes conversation-inheritance controls, disable inherited turns (`fork_turns="none"` in Codex). In Claude Code, use a normal named subagent, not a conversation fork or resumed agent.
-
-Ask for a full `review-code` review of `<target-branch>...<reviewed-HEAD>` and candidate findings without modifying code or posting comments.
+Keep the implementation conversation private. Each reviewer checks `<base-SHA>...<reviewed-HEAD>` independently and returns findings, a score and a verdict without editing, posting or delegating. If a panel member is unavailable, report the missing review and ask before changing the panel. Keep the review pending until the panel completes or the user approves an alternative.
 
 For each candidate, independently confirm its evidence and classify it:
 
@@ -179,7 +180,7 @@ Avoid concurrent code edits. After the batch, rerun required checks.
 
 ### Delta verification
 
-Run at most one independent delta review from the previously reviewed SHA to the new HEAD. When remote fixes are still expected, defer this cumulative delta verification to the final local-review gate in `babysit-pr`. It must:
+Use one fresh `review-code` reviewer for the cumulative delta from the previously reviewed SHA to the new HEAD. When remote fixes are still expected, defer this check to the final local-review gate in `babysit-pr`. It must:
 
 - verify accepted blockers and their regression tests
 - inspect only changed lines plus directly affected behavior
@@ -188,7 +189,7 @@ Run at most one independent delta review from the previously reviewed SHA to the
 
 If it finds a new blocker caused by the fix, correct it and run targeted local verification of that scenario. Do not restart a broad standards/spec review. Report any unresolved non-blocking concern to the human reviewer.
 
-The normal review budget is one full review and one delta verification. Exceed it only for an unresolved high-risk correctness, security, privacy, or data-loss issue, and tell the user why.
+The normal review budget is one council round and at most one delta verification. Exceed it only at the user's request or for an unresolved high-risk correctness, security, privacy, or data-loss issue, and tell the user why. A delta check cannot establish council consensus on a new SHA.
 
 ## 7. Complete babysit-pr
 
@@ -212,6 +213,6 @@ Report:
 - blocking findings and resolutions
 - `babysit-pr` completion, including configured code-review bots and their clean result for the latest commit
 - non-blocking suggestions, if any
-- independent local review outcome and delta verification outcome when fixes required one
+- council scores, verdicts and consensus for the reviewed SHA, plus any delta result and its SHAs
 
 Leave the change request unmerged for human review.

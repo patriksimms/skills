@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a branch, PR, MR, or local work in progress for evidence-backed blockers and non-blocking observations. Use for full reviews, post-fix delta verification, or an explicitly requested council review with independent model scores and consensus rounds.
+description: Review a branch, PR, MR, or local work in progress for evidence-backed blockers and non-blocking observations. Use for full reviews, focused delta verification, and scored council reviews requested directly or by deliver-change.
 ---
 
 # Review Code
@@ -29,9 +29,13 @@ Record which gates are required, advisory, allowed to fail, or already failing o
 
 ## 3. Review along two independent axes
 
-When the user requests `council` or `council N`, follow [Council review](references/council.md) in place of the default reviewer setup. The same evidence and risk rules apply.
+Use the first matching setup. The same evidence and risk rules apply in every mode.
 
-By default, run Standards and Spec in parallel with `fork_turns="none"` when subagents are available. Otherwise run them sequentially with separate notes. Give each only the repository path, pinned scope, relevant standards or spec, and the brief below. For frontend changes, give the Spec axis the inspected visual evidence.
+- If assigned as an individual reviewer, perform the assigned checks yourself. Never start more reviewers.
+- When the caller requests `council` or `council N`, coordinate [Council review](references/council.md) directly. This is the default for the first review in `deliver-change`.
+- For a delta or focused fix check, use one reviewer covering both axes. If coordinating the fix, give the check to one fresh independent reviewer.
+
+For other full reviews, run Standards and Spec in parallel with `fork_turns="none"` when subagents are available. Otherwise run them sequentially with separate notes. Give each only the repository path, pinned scope, relevant standards or spec, and the brief below. For frontend changes, give the Spec axis the inspected visual evidence.
 
 ### Standards axis
 
