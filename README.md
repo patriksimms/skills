@@ -34,7 +34,7 @@ npx skills@latest add patriksimms/skills/setup-logger
 
 These skills help with day-to-day git and debugging workflows.
 
-* deliver-change - Deliver a GitHub or GitLab change from a clarified outcome through implementation, tests, required local review, and the babysit-pr CI and bot-review loop, until the pull or merge request is ready for human review.
+* deliver-change - Prepare a GitHub or GitLab change for human review, including tests, CI and bot reviews. By default, GPT, Claude and Gemini independently review the first revision. One reviewer checks subsequent fixes.
 
 ```sh
 npx skills@latest add patriksimms/skills/deliver-change
