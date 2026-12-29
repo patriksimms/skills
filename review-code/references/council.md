@@ -1,10 +1,12 @@
 # Council review
 
-Use three independent reviewers for the same change. `council` asks for unanimous approval. `council 9` asks every reviewer to reach at least 9/10. Accept targets from 1 to 10. Ask for a numerical score in both modes.
+By default, GPT-6.3 Astra and Gemini 4 Neon independently review the same change. Use the caller's chosen panel if specified.
+
+`council` asks for unanimous approval. `council 9` asks every reviewer to reach at least 9/10. Accept targets from 1 to 10. Ask for a numerical score in both modes.
 
 ## Run a round
 
-Use the caller's chosen panel or three strong models from different providers. In T3 Code, check `orchestrator_capabilities` and launch each reviewer with `delegate_task`, role `review`, and explicit `target.providerInstanceId` and `target.model` from the catalog. Check the actual provider and model against the requested panel before counting a score. If the panel cannot run, report the gap and ask before substituting anyone.
+In T3 Code, check `orchestrator_capabilities` and launch each reviewer with `delegate_task`, role `review`, and explicit `target.providerInstanceId` and `target.model` from the catalog. Check the actual provider and model against the requested panel before counting a score. If the panel cannot run, report the gap and ask before substituting anyone.
 
 Start fresh reviewers in parallel. Give each the Standards and Spec briefs and the evidence and risk rules from the parent skill, plus the same pinned scope, intent, standards, spec, relevant visual evidence, and check results. Include the actual WIP changes if the reviewer cannot see them in its checkout. Keep other reviewers' conclusions private during the round.
 
@@ -18,7 +20,7 @@ Ask each reviewer to:
 
 Wait for the whole panel. Verify findings against the reviewed code, merge duplicates, and keep any substantiated blocker even if only one reviewer caught it.
 
-Consensus requires all three scores on the same revision, no verified blockers, and either unanimous approval for plain `council` or every score meeting the requested target for `council N`. Never average scores or carry an earlier score forward.
+Consensus requires a score from every panel member on the same revision, no verified blockers, and either unanimous approval for plain `council` or every score meeting the requested target for `council N`. Never average scores or carry an earlier score forward.
 
 If consensus is missing, give reviewers concrete counterevidence for disputed findings. When fixes are authorized, have the owner address confirmed issues in one batch and rerun relevant checks. If the caller's review budget allows another round, start fresh reviewers with the same panel, updated scope, prior findings, and evidence. Reassess the changed behavior and open points, then score the result again.
 

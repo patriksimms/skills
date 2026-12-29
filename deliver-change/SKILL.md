@@ -145,9 +145,9 @@ Reviews return candidates; the delivery owner decides what is blocking before an
 
 ### First review
 
-After required local checks pass, default to one `review-code` council round with GPT-6.3 Astra, Claude Opus 5.6, and Gemini 4 Neon. Use unanimous approval as the consensus target. Honor the user's choice of models, review mode, or score target.
+After required local checks pass, run one `review-code` council round with the default panel and unanimous approval as the consensus target. Honor the user's choice of models, review mode, or score target.
 
-For council, follow the [council instructions](../review-code/references/council.md) from the installed `review-code` skill. Launch the three reviewers directly from the delivery thread. Give each the same Standards and Spec briefs, evidence rules, and pinned context:
+For council, follow the [council instructions](../review-code/references/council.md) from the installed `review-code` skill. Launch the reviewers directly from the delivery thread. Give each the same Standards and Spec briefs, evidence rules, and pinned context:
 
 - working directory and forge
 - change-request number and URL
