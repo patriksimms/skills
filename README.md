@@ -34,7 +34,7 @@ npx skills@latest add patriksimms/skills/setup-logger
 
 These skills help with day-to-day git and debugging workflows.
 
-* deliver-change - Prepare a GitHub or GitLab change for human review, including tests, CI and bot reviews. By default, GPT, Claude and Gemini independently review the first revision. One reviewer checks subsequent fixes.
+* deliver-change - Prepare a GitHub or GitLab change for human review, including tests, CI and bot reviews. By default, GPT and Gemini independently review the first revision. One reviewer checks subsequent fixes.
 
 ```sh
 npx skills@latest add patriksimms/skills/deliver-change
@@ -46,7 +46,7 @@ npx skills@latest add patriksimms/skills/deliver-change
 npx skills@latest add patriksimms/skills/babysit-pr
 ```
 
-* review-code - Review a branch, PR, MR, or local changes, including staged, unstaged, and untracked files. Ask for `council` for unanimous approval or `council 9` for at least 9/10 from each of three independent reviewers. Inspired by [TStack's council](https://github.com/t3dotgg/tstack/tree/main/skills/council).
+* review-code - Review a branch, PR, MR, or local changes, including staged, unstaged, and untracked files. Ask for `council` for approval from both GPT and Gemini or `council 9` for at least 9/10 from each. Inspired by [TStack's council](https://github.com/t3dotgg/tstack/tree/main/skills/council).
 
 ```sh
 npx skills@latest add patriksimms/skills/review-code
